@@ -1,45 +1,39 @@
-# Pandas-Data-Science-Tasks
-Set of real world data science tasks completed using the Python Pandas library.
+# RetailInsights | High-Volume Sales Analytics Pipeline
 
-## Setup
+A modular ETL (Extract, Transform, Load) and Exploratory Data Analysis suite designed to process, clean, and analyze distributed retail sales records.
 
-To access all of the files I recommend you fork this repo and then clone it locally. Instructions on how to do this can be found here: https://help.github.com/en/github/getting-started-with-github/fork-a-repo
+# System Architecture
+This project implements a professional data engineering workflow, separating raw data ingestion from analytical visualization.
 
-The other option is to click the green "clone or download" button and then click "Download ZIP". You then should extract all of the files to the location you want to edit your code.
+- **ETL Pipeline:** A centralized Python module (`src/data_pipeline.py`) that handles header collision resolution, vectorized data type optimization, and master dataset generation.
+- **Exploratory Analysis:** Structured Jupyter notebooks focusing on temporal sales trends, product correlation, and revenue distribution.
+- **Scalability:** Built using Pandas vectorized operations to ensure performance on large-scale datasets.
 
-Installing Jupyter Notebook: https://jupyter.readthedocs.io/en/latest/install.html <br/>
-Installing Pandas library: https://pandas.pydata.org/pandas-docs/stable/install.html 
+# Tech Stack & Tools
+- **Language:** Python 3.9+
+- **Data Engineering:** `Pandas`, `NumPy`, `Glob` (File I/O)
+- **Visualization:** `Seaborn`, `Matplotlib`
+- **Environment:** `Jupyter Lab` / `Virtualenv`
+- **Logic Patterns:** Modular Pipeline Pattern, Functional Transformation.
 
-## Background Information:
+# Getting Started
+1. **Initialize Environment:**
+ 
+    python -m venv venv
+   source venv/bin/activate  # Windows: venv\Scripts\activate
+   pip install -r requirements.txt
 
-This repo goes with [my video](https://youtu.be/eMOA1pPVUc4) on "Solving real world data science videos with Python Pandas!". Here is some information on that video.
 
-In this video we use Python Pandas & Python Matplotlib to analyze and answer business questions about 12 months worth of sales data. The data contains hundreds of thousands of electronics store purchases broken down by month, product type, cost, purchase address, etc. 
+2. **Execute Data Pipeline:**
 
-We start by cleaning our data. Tasks during this section include:
-- Drop NaN values from DataFrame
-- Removing rows based on a condition
-- Change the type of columns (to_numeric, to_datetime, astype)
+python src/data_pipeline.py
+3. **Launch Analysis:**
 
-Once we have cleaned up our data a bit, we move the data exploration section. In this section we explore 5 high level business questions related to our data:
-- What was the best month for sales? How much was earned that month?
-- What city sold the most product?
-- What time should we display advertisemens to maximize the likelihood of customer’s buying product?
-- What products are most often sold together?
-- What product sold the most? Why do you think it sold the most?
+jupyter notebook notebooks/analysis.ipynb
 
-To answer these questions we walk through many different pandas & matplotlib methods. They include:
-- Concatenating multiple csvs together to create a new DataFrame (pd.concat)
-- Adding columns
-- Parsing cells as strings to make new columns (.str)
-- Using the .apply() method
-- Using groupby to perform aggregate analysis
-- Plotting bar charts and lines graphs to visualize our results
-- Labeling our graphs
+# Engineering Insights Extracted
+Peak Hour Optimization: Identified peak ordering windows to inform targeted advertisement scheduling.
 
-Check out the first video I did on Pandas: <br/>
-https://youtu.be/vmEHCJofslg 
+Basket Analysis: Mapped product correlations to determine common item pairings for recommendation logic.
 
-Check out the videos I did on Matplotlib: <br/>
-https://youtu.be/DAQNHzOcO5A <br/>
-https://youtu.be/0P7QnIQDBJY
+City-Level Revenue: Analyzed geospatial sales density to identify high-conversion regional hubs.
